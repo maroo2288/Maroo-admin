@@ -11,7 +11,7 @@ def sub(pat, rep, flags=0, count=0):
     s, n = re.subn(pat, rep, s, count=count, flags=flags); return n
 
 sub(r"<script>try\{if\(!localStorage\.rqIntro.*?</script>", "")  # من غير مقدمة الموقع في الأدمن
-HIDE = ('<style>body>*:not(#ad2):not(#ib):not(script):not(style){display:none!important}</style>')
+HIDE = ('<style>body>*:not(#ad2):not(#ib):not(#atoast):not(#impv):not(script):not(style){display:none!important}</style>')
 assert sub(r"<head>", '<head><meta name="robots" content="noindex,nofollow"><script>window.RQ_ADMIN=1</script>' + HIDE, re.I, 1) == 1
 sub(r"<meta name=\"description\"[^>]*>", "")
 sub(r"<meta property=\"og:[^>]*>", "")
